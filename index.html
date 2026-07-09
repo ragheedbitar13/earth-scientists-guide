@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>من الصخور إلى المجرات — علماء علوم الأرض والبيئة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0a0e1a;
+    --bg-soft: #10162a;
+    --rock: #c4623a;
+    --rock-soft: #7a3d24;
+    --star: #f2b84b;
+    --wind: #3fa89b;
+    --tool: #5ec8f2;
+    --text: #eef0f6;
+    --muted: #8b93ab;
+    --card: rgba(255,255,255,0.035);
+    --border: rgba(255,255,255,0.09);
+  }
+
+  *{ box-sizing: border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    margin:0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Tajawal', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family: 'Cairo', sans-serif;
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position: relative;
+    min-height: 78vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    overflow:hidden;
+    padding: 40px 20px 90px;
+  }
+
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:0;
+  }
+
+  .hero-content{
+    position:relative;
+    z-index:2;
+    max-width: 780px;
+  }
+
+  .eyebrow{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    color: var(--star);
+    letter-spacing: .04em;
+    font-size: 14px;
+    font-weight: 700;
+    background: rgba(242,184,75,0.08);
+    border: 1px solid rgba(242,184,75,0.25);
+    padding: 6px 16px;
+    border-radius: 100px;
+    margin-bottom: 26px;
+  }
+
+  .hero h1{
+    font-size: clamp(34px, 6vw, 62px);
+    font-weight: 900;
+    line-height: 1.25;
+    margin: 0 0 18px;
+    background: linear-gradient(180deg, #ffffff 20%, #c9d3e8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .hero p{
+    color: var(--muted);
+    font-size: clamp(16px, 2vw, 19px);
+    line-height: 1.9;
+    margin: 0 auto;
+    max-width: 620px;
+  }
+
+  .hero-stats{
+    display:flex;
+    gap: 34px;
+    justify-content:center;
+    margin-top: 42px;
+    flex-wrap: wrap;
+  }
+  .hero-stat{ text-align:center; }
+  .hero-stat b{
+    display:block;
+    font-family:'Cairo',sans-serif;
+    font-size: 30px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .hero-stat span{
+    color: var(--muted);
+    font-size: 13px;
+  }
+
+  /* ---------- FILTER BAR ---------- */
+  .filter-wrap{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display:flex;
+    justify-content:center;
+    padding: 16px 16px;
+    background: linear-gradient(180deg, var(--bg) 60%, transparent);
+    backdrop-filter: blur(6px);
+  }
+
+  .filters{
+    display:flex;
+    gap: 8px;
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    padding: 6px;
+    border-radius: 100px;
+    flex-wrap: wrap;
+    justify-content:center;
+  }
+
+  .filter-btn{
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    font-family:'Tajawal',sans-serif;
+    font-weight: 700;
+    font-size: 14.5px;
+    padding: 9px 20px;
+    border-radius: 100px;
+    cursor:pointer;
+    transition: all .25s ease;
+    white-space: nowrap;
+  }
+  .filter-btn:hover{ color: var(--text); }
+  .filter-btn.active{
+    background: var(--text);
+    color: #0a0e1a;
+  }
+  .filter-btn:focus-visible{ outline: 2px solid var(--star); outline-offset: 2px; }
+
+  /* ---------- GRID ---------- */
+  .wrap{
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 10px 24px 100px;
+  }
+
+  .book-heading{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    margin: 56px 0 24px;
+  }
+  .book-heading::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--border);
+  }
+  .book-heading h2{
+    font-size: 22px;
+    margin:0;
+    white-space: nowrap;
+    color: #fff;
+  }
+  .book-heading span{
+    color: var(--muted);
+    font-size: 13.5px;
+    font-weight: 500;
+  }
+
+  .semester-heading{
+    display:flex;
+    align-items:baseline;
+    gap: 16px;
+    margin: 70px 0 6px;
+  }
+  .semester-heading:first-child{ margin-top: 10px; }
+  .semester-badge{
+    font-family:'Cairo',sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    color: #0a0e1a;
+    background: var(--text);
+    padding: 7px 18px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .semester-heading h2{
+    font-size: 26px;
+    margin:0;
+    color:#fff;
+  }
+  .semester-sub{
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 34px;
+  }
+
+  .unit-heading{
+    display:flex;
+    align-items:center;
+    gap: 12px;
+    margin: 38px 0 16px;
+  }
+  .unit-heading .dot{
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent-u, var(--star));
+    flex-shrink:0;
+  }
+  .unit-heading h3{
+    font-size: 16.5px;
+    font-weight: 700;
+    margin:0;
+    color: #dfe3ee;
+  }
+  .unit-heading .lesson{
+    color: var(--muted);
+    font-size: 13px;
+  }
+  .unit-heading::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background: var(--border);
+  }
+
+  .grid{
+    display:grid;
+    grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+    gap: 18px;
+  }
+
+  .unit-block{ margin-bottom: 4px; }
+
+  .empty-note{
+    color: var(--muted);
+    font-size: 14px;
+    font-style: italic;
+    padding: 22px 4px 6px;
+    margin: 0;
+  }
+
+  .card{
+    position: relative;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px 24px 22px;
+    transition: transform .28s ease, border-color .28s ease, background .28s ease;
+    overflow: hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute;
+    inset-inline-start: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: var(--accent);
+  }
+  .card:hover{
+    transform: translateY(-4px);
+    border-color: rgba(255,255,255,0.18);
+    background: rgba(255,255,255,0.055);
+  }
+
+  .card-top{
+    display:flex;
+    justify-content: space-between;
+    align-items:flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+
+  .tag{
+    display:inline-flex;
+    align-items:center;
+    gap:6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 12px;
+    border-radius: 100px;
+    color: var(--accent);
+    background: color-mix(in srgb, var(--accent) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+
+  .page-stamp{
+    font-family:'Cairo',sans-serif;
+    font-weight: 800;
+    font-size: 13px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    padding: 5px 11px;
+    border-radius: 8px;
+    white-space: nowrap;
+  }
+
+  .card h3{
+    font-size: 21px;
+    margin: 0 0 3px;
+    color: #fff;
+  }
+  .card .en-name{
+    display:block;
+    font-size: 12.5px;
+    color: var(--muted);
+    font-family: 'Tajawal', sans-serif;
+    letter-spacing: .03em;
+    margin-bottom: 14px;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .card p{
+    font-size: 14.5px;
+    line-height: 1.95;
+    color: #c3c9db;
+    margin: 0;
+  }
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    text-align:center;
+    padding: 50px 20px 60px;
+    color: var(--muted);
+    font-size: 13.5px;
+    border-top: 1px solid var(--border);
+  }
+
+  footer b{ color: var(--text); }
+
+  @media (max-width: 640px){
+    .hero{ min-height: auto; padding: 34px 16px 56px; }
+    .eyebrow{ font-size: 12px; padding: 5px 12px; margin-bottom: 18px; }
+    .hero h1{ font-size: 30px; margin-bottom: 14px; }
+    .hero p{ font-size: 15px; line-height: 1.8; }
+    .hero-stats{ gap: 22px; margin-top: 30px; }
+    .hero-stat b{ font-size: 24px; }
+    .hero-stat span{ font-size: 11.5px; }
+
+    .filter-wrap{ padding: 10px 12px; }
+    .filters{
+      width: 100%;
+      justify-content: flex-start;
+      overflow-x: auto;
+      flex-wrap: nowrap;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .filters::-webkit-scrollbar{ display:none; }
+    .filter-btn{ font-size: 13.5px; padding: 8px 15px; }
+
+    .wrap{ padding: 6px 14px 70px; }
+
+    .semester-heading{
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 46px 0 6px;
+    }
+    .semester-heading h2{ font-size: 20px; }
+    .semester-badge{ font-size: 13px; padding: 6px 14px; }
+    .semester-sub{ font-size: 12.5px; margin-bottom: 22px; }
+
+    .unit-heading{
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 28px 0 14px;
+    }
+    .unit-heading::after{ display:none; }
+    .unit-heading h3{ font-size: 15px; }
+    .unit-heading .lesson{ font-size: 12px; width: 100%; }
+
+    .grid{
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .card{ padding: 20px 18px 18px; border-radius: 14px; }
+    .card h3{ font-size: 19px; }
+    .card p{ font-size: 14px; line-height: 1.85; }
+
+    footer{ padding: 36px 18px 44px; font-size: 12.5px; }
+  }
+
+  @media (max-width: 360px){
+    .hero h1{ font-size: 26px; }
+    .hero-stats{ gap: 16px; }
+  }
+
+  [data-animate]{
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  [data-animate].in{
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    [data-animate]{ opacity:1; transform:none; transition:none; }
+    .card{ transition:none; }
+    html{ scroll-behavior:auto; }
+  }
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg">
+    <svg viewBox="0 0 1440 700" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg" style="position:absolute; inset:0;">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#0a0e1a"/>
+          <stop offset="55%" stop-color="#0d1424"/>
+          <stop offset="100%" stop-color="#1a1024"/>
+        </linearGradient>
+        <linearGradient id="strata1" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#5a2c1c"/>
+          <stop offset="100%" stop-color="#3d1d13"/>
+        </linearGradient>
+        <linearGradient id="strata2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7a3d24"/>
+          <stop offset="100%" stop-color="#5a2c1c"/>
+        </linearGradient>
+        <linearGradient id="strata3" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#c4623a"/>
+          <stop offset="100%" stop-color="#7a3d24"/>
+        </linearGradient>
+      </defs>
+      <rect width="1440" height="700" fill="url(#sky)"/>
+      <g id="stars"></g>
+      <path d="M0,560 C 240,520 420,600 720,555 C 1000,515 1200,590 1440,540 L1440,700 L0,700 Z" fill="url(#strata1)" opacity="0.9"/>
+      <path d="M0,610 C 260,580 480,640 760,605 C 1040,570 1220,630 1440,600 L1440,700 L0,700 Z" fill="url(#strata2)" opacity="0.95"/>
+      <path d="M0,655 C 300,630 520,675 800,650 C 1080,625 1260,670 1440,650 L1440,700 L0,700 Z" fill="url(#strata3)"/>
+    </svg>
+  </div>
+
+  <div class="hero-content">
+    <span class="eyebrow">★ رحلة من باطن الأرض إلى أعماق الفضاء</span>
+    <h1>العلماء الذين صنعوا<br>علوم الأرض والبيئة</h1>
+    <p>كل الأسماء التي ذكرها كتابا علوم الأرض والبيئة (الفصل الدراسي الأول والثاني) للصف الثاني عشر — مرتّبة حسب الفصل الدراسي، ثم الوحدة والدرس الذي ذُكر فيه كل عالم بالضبط.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><b>15</b><span>عالِمًا ومقياسًا</span></div>
+      <div class="hero-stat"><b>2</b><span>فصل دراسي</span></div>
+      <div class="hero-stat"><b>3</b><span>جيولوجيا · فلك · مقاييس</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="filter-wrap">
+  <div class="filters" id="filters">
+    <button class="filter-btn active" data-filter="all">الكل</button>
+    <button class="filter-btn" data-filter="جيولوجيا">🪨 الأرض والجيولوجيا</button>
+    <button class="filter-btn" data-filter="فلك">✦ الفلك والكون</button>
+    <button class="filter-btn" data-filter="مقاييس">📐 مقاييس وأدوات علمية</button>
+  </div>
+</div>
+
+<div class="wrap" id="content"></div>
+
+<footer>
+  الأسماء مرتّبة حسب <b>الفصل الدراسي</b> (الأول ثم الثاني)، ثم حسب <b>الوحدة والدرس</b> الذي ذُكر فيه كل عالم. رقم الصفحة هو أول موضع ورد فيه اسمه، وقد يتكرر ذكره في صفحات أخرى قريبة.
+</footer>
+
+<script>
+const scientists = [
+  // ============ الفصل الدراسي الأول — الوحدة الثالثة: الصفائح التكتونية ============
+  {
+    name: "ألفرد فغنر", en: "Alfred Wegener",
+    field: "جيولوجيا", semester: 1, page: 80,
+    unit: "الوحدة الثالثة: الصفائح التكتونية", lesson: "الدرس الأول: انجراف القارات",
+    desc: "عالم أرصاد ألماني اقترح فرضية انجراف القارات عام 1912م، التي تنص على أن القارات كانت قارة واحدة عملاقة تُسمّى «بانغيا»."
+  },
+  {
+    name: "هاري هس", en: "Harry Hess",
+    field: "جيولوجيا", semester: 1, page: 88,
+    unit: "الوحدة الثالثة: الصفائح التكتونية", lesson: "الدرس الثاني: توسّع قاع المحيط",
+    desc: "وضع فرضية توسّع قاع المحيط في بداية الستينيات، والتي تفسّر بناء قشرة محيطية جديدة عند ظَهْر المحيط، واستهلاك القشرة القديمة عند الأخاديد."
+  },
+  {
+    name: "ألفين", en: "Allyn C. Vine",
+    field: "مقاييس", semester: 1, page: 93,
+    unit: "الوحدة الثالثة: الصفائح التكتونية", lesson: "الدرس الثاني: توسّع قاع المحيط",
+    desc: "فيزيائي صاحب فكرة غواصة «ألفين» والمشرف على تطويرها لاستكشاف قيعان المحيطات."
+  },
+  {
+    name: "أندريا موهوروفيتش", en: "Andrija Mohorovičić",
+    field: "جيولوجيا", semester: 1, page: 97,
+    unit: "الوحدة الثالثة: الصفائح التكتونية", lesson: "الدرس الثالث: حدود الصفائح",
+    desc: "عالم يوغسلافي اكتشف عام 1909م وجود «انقطاع موهو» (الحد الفاصل بين القشرة والستار) من خلال تباين سرعة الموجات الزلزالية."
+  },
+  {
+    name: "هوجو بينيوف وواداتي", en: "Hugo Benioff & Wadati",
+    field: "جيولوجيا", semester: 1, page: 106,
+    unit: "الوحدة الثالثة: الصفائح التكتونية", lesson: "الدرس الثالث: حدود الصفائح",
+    desc: "حلّلا البيانات الزلزالية واكتشفا «نطاق واداتي - بينيوف»، وهو نطاق مائل من بؤر الزلازل يمتد من الأخدود البحري إلى الستار."
+  },
+  {
+    name: "ولسون", en: "J. Tuzo Wilson",
+    field: "جيولوجيا", semester: 1, page: 109,
+    unit: "الوحدة الثالثة: الصفائح التكتونية", lesson: "الدرس الثالث: حدود الصفائح",
+    desc: "اكتشف أن تيارات الحمل داخل الستار هي القوة المسؤولة عن حركة الصفائح الأرضية."
+  },
+
+  // ============ الفصل الدراسي الثاني — الوحدة الخامسة: المجرات ونشأة الكون ============
+  {
+    name: "عبد الرحمن الصوفي", en: "Abd al-Rahman al-Sufi",
+    field: "فلك", semester: 2, page: 10,
+    unit: "الوحدة الخامسة: المجرات ونشأة الكون", lesson: "الدرس الأول: المجرات وأنواعها",
+    desc: "عالم فلكي مسلم، وهو أول من رصد مجرة «المرأة المسلسلة» (Andromeda) من الأرض."
+  },
+  {
+    name: "إدوين هابل", en: "Edwin Hubble",
+    field: "فلك", semester: 2, page: 14,
+    unit: "الوحدة الخامسة: المجرات ونشأة الكون", lesson: "الدرس الأول: المجرات وأنواعها",
+    desc: "صنّف المجرات بناءً على أشكالها في مخطط الشوكة الرنانة، ووضع قانون هابل الذي يربط بين سرعة تباعد المجرة وبُعدها عن الأرض لحساب عمر الكون."
+  },
+  {
+    name: "ألبرت أينشتاين", en: "Albert Einstein",
+    field: "فلك", semester: 2, page: 30,
+    unit: "الوحدة الخامسة: المجرات ونشأة الكون", lesson: "الدرس الثالث: تسارُع توسّع الكون",
+    desc: "افترض في نظريته النسبية العامة عام 1917م وجود «الثابت الكوني» لمواجهة قوة الجاذبية وتفسير كونٍ كان يُفترض أنه ثابت."
+  },
+
+  // ============ الفصل الدراسي الثاني — الوحدة السادسة: أحوال الطقس القاسية ============
+  {
+    name: "فرانسيس بيفورت", en: "Francis Beaufort",
+    field: "مقاييس", semester: 2, page: 55,
+    unit: "الوحدة السادسة: أحوال الطقس القاسية", lesson: "الدرس الأول: قياس عناصر الطقس",
+    desc: "أدميرال ابتكر عام 1805م مقياس بيفورت للرياح لتصنيف قوة الرياح من (0-12) عبر ملاحظة تأثيرها على الأجسام."
+  },
+  {
+    name: "سفير وسيمبسون", en: "Saffir & Simpson",
+    field: "مقاييس", semester: 2, page: 61,
+    unit: "الوحدة السادسة: أحوال الطقس القاسية", lesson: "الدرس الثاني: الأعاصير القِمعية والأعاصير المدارية",
+    desc: "وضعا مقياس سفير-سيمبسون لتصنيف الأعاصير المدارية إلى خمس فئات حسب سرعة الرياح."
+  },
+  {
+    name: "فوجيتا", en: "Tetsuya Fujita",
+    field: "مقاييس", semester: 2, page: 63,
+    unit: "الوحدة السادسة: أحوال الطقس القاسية", lesson: "الدرس الثاني: الأعاصير القِمعية والأعاصير المدارية",
+    desc: "نُسب إليه مقياس فوجيتا (F-Scale) لتصنيف الأعاصير القمعية بناءً على شدتها والضرر الذي تسبّبه."
+  },
+
+  // ============ الفصل الدراسي الثاني — الوحدة السابعة: تاريخ الأرض ============
+  {
+    name: "ستينو", en: "Nicolas Steno",
+    field: "جيولوجيا", semester: 2, page: 90,
+    unit: "الوحدة السابعة: تاريخ الأرض", lesson: "الدرس الأول: التأريخ النسبي للصخور",
+    desc: "عالم إيطالي وضع مبدأ التعاقب الطبقي (الطبقة السفلى هي الأقدم) ومبدأ الترسيب الأفقي."
+  },
+  {
+    name: "سميث", en: "William Smith",
+    field: "جيولوجيا", semester: 2, page: 90,
+    unit: "الوحدة السابعة: تاريخ الأرض", lesson: "الدرس الأول: التأريخ النسبي للصخور",
+    desc: "وضع مبدأ تعاقب المجموعات الحيوانية والمجموعات النباتية لتأريخ الطبقات الصخرية بناءً على محتواها الأحفوري."
+  },
+  {
+    name: "أندرو دوغلاس", en: "Andrew Douglass",
+    field: "جيولوجيا", semester: 2, page: 117,
+    unit: "الوحدة السابعة: تاريخ الأرض", lesson: "الدرس الثاني: التأريخ المطلق للصخور",
+    desc: "أول من استخدم حلقات الشجر السنوية لتأريخ البيوت المصنوعة من الخشب."
+  },
+];
+
+const accent = { "جيولوجيا": "var(--rock)", "فلك": "var(--star)", "مقاييس": "var(--tool)" };
+const tagIcon = { "جيولوجيا": "🪨", "فلك": "✦", "مقاييس": "📐" };
+
+function cardHTML(s){
+  return `
+  <div class="card" data-field="${s.field}" data-animate>
+    <div class="card-top">
+      <span class="tag" style="--accent:${accent[s.field]}">${tagIcon[s.field]} ${s.field}</span>
+      <span class="page-stamp">ص ${s.page}</span>
+    </div>
+    <h3 style="--accent:${accent[s.field]}">${s.name}</h3>
+    <span class="en-name">${s.en}</span>
+    <p>${s.desc}</p>
+  </div>`;
+}
+
+const content = document.getElementById('content');
+const semesterNames = { 1: "الفصل الدراسي الأول", 2: "الفصل الدراسي الثاني" };
+const semesterSubs = {
+  1: "كتاب علوم الأرض والبيئة — الوحدات الجيولوجية",
+  2: "كتاب علوم الأرض والبيئة — الفلك، والطقس القاسي، وتاريخ الأرض"
+};
+
+[1, 2].forEach(sem=>{
+  content.insertAdjacentHTML('beforeend', `
+    <div class="semester-heading">
+      <span class="semester-badge">${sem === 1 ? '📕' : '📘'} ${semesterNames[sem]}</span>
+    </div>
+    <p class="semester-sub">${semesterSubs[sem]}</p>
+  `);
+
+  // group by unit, preserving array order
+  const items = scientists.filter(s => s.semester === sem);
+  const units = [];
+  items.forEach(s=>{
+    let u = units.find(u => u.name === s.unit);
+    if(!u){ u = { name: s.unit, items: [] }; units.push(u); }
+    u.items.push(s);
+  });
+
+  units.forEach((u, ui)=>{
+    const lessons = [...new Set(u.items.map(i=>i.lesson))].join(' · ');
+    content.insertAdjacentHTML('beforeend', `
+      <div class="unit-block" data-unit="sem${sem}-${ui}">
+        <div class="unit-heading">
+          <span class="dot"></span>
+          <h3>${u.name}</h3>
+          <span class="lesson">${lessons}</span>
+        </div>
+        <div class="grid">${u.items.map(cardHTML).join('')}</div>
+        <p class="empty-note" hidden>لا يوجد</p>
+      </div>
+    `);
+  });
+});
+
+// set --accent on card border via inline var already set on tag; propagate to card ::before by setting on parent
+document.querySelectorAll('.card').forEach(c=>{
+  const acc = c.querySelector('h3').style.getPropertyValue('--accent');
+  c.style.setProperty('--accent', acc);
+});
+
+// filters
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f = btn.dataset.filter;
+    document.querySelectorAll('.card').forEach(c=>{
+      c.style.display = (f==='all' || c.dataset.field===f) ? '' : 'none';
+    });
+    document.querySelectorAll('.unit-block').forEach(block=>{
+      const visible = block.querySelectorAll('.card').length -
+                       block.querySelectorAll('.card[style*="display: none"]').length;
+      const grid = block.querySelector('.grid');
+      const note = block.querySelector('.empty-note');
+      if(visible === 0){
+        grid.hidden = true;
+        note.hidden = false;
+      } else {
+        grid.hidden = false;
+        note.hidden = true;
+      }
+    });
+  });
+});
+
+// scroll reveal
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+},{threshold:0.12});
+document.querySelectorAll('[data-animate]').forEach(el=>io.observe(el));
+
+// starfield generation
+const starsG = document.getElementById('stars');
+let starsSVG = '';
+for(let i=0;i<90;i++){
+  const x = Math.random()*1440;
+  const y = Math.random()*520;
+  const r = Math.random()*1.3 + 0.3;
+  const o = Math.random()*0.7 + 0.25;
+  starsSVG += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}" fill="#fff" opacity="${o.toFixed(2)}"/>`;
+}
+starsG.innerHTML = starsSVG;
+</script>
+
+</body>
+</html>
